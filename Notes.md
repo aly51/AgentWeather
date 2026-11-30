@@ -1,0 +1,9 @@
+## Week 1:
+**City:** I chose Lahore as my target city, since I am well versed with the weather here, so finding any inconsistency would be relatively easy for me.
+**Data Sources:** I am using Open Meteo since it gives me both aqi data and weather data also it allows access to historical data. So, it fulfills all my data needs at a single source.
+**Backfill History:** During Data Probe I found out that open meteo started storing full range of hourly data for Lahore starting from somewhere in last half of 2022, so rather than pinpointing exact date I went with 1st Jan,2023 as starting date, and 29th Nov, 2026 as ending date.
+**Data Quality:** After collecting historical data I ensured that there is no missing or duplicate data along with looking for any inconsistency in data.
+**Key Decisions:** Everything was stored in UTC timezone and will only be converted into local timezone at dashboard, rain probability will come from perciptation feature where >=0.1mm will be used as threshold, wind direction will be encoded to sin cos during EDA. 
+
+**Recap:** This week along with setting up the project structure, I created all the required accounts, such as hopsworks and groq along with that I finalized my data source. Following that I locked in my config file, than created a fetch file which has two functions one collects live data using the forecast API endpoint to collect past 24 hours of data (*The forecasts collected won't be used in dashboard the dashboard will only show model predictions these will only be used for live data as input for model*), second function collects historical data, following that I created a data_script file which collected all data starting from 1-1-2023, lastly after all data was downloaded and loaded into a parquet file I checked data consistency in EDA file which I will continue to build upon in coming weeks.
+
